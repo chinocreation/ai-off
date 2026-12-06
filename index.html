@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Off: Turn Off AI on Your Devices and Services</title>
+<style>
+  :root { --bg:#f5f6f8; --card:#fff; --ink:#1d2330; --muted:#5b6474; --accent:#2f6fed; --ok:#1f9d55; --line:#e2e5ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  header { background:#1d2330; color:#fff; padding:28px 20px; }
+  header h1 { margin:0 0 6px; font-size:1.6rem; }
+  header p { margin:0; color:#c9cfdb; max-width:760px; }
+  main { max-width:900px; margin:0 auto; padding:20px; }
+  .toolbar { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
+  select, button { font:inherit; padding:8px 12px; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); }
+  button { cursor:pointer; }
+  button.ghost:hover { border-color:var(--accent); color:var(--accent); }
+  .overall { font-weight:600; color:var(--muted); margin-left:auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:14px; }
+  .card-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .card h2 { margin:0; font-size:1.15rem; }
+  .tags { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+  .tag { font-size:.75rem; background:#eef2ff; color:#2a4fb8; padding:2px 8px; border-radius:999px; }
+  .tag.todo { background:#fff4e5; color:#8a5a00; }
+  .progress { height:6px; background:var(--line); border-radius:999px; overflow:hidden; margin:12px 0 4px; }
+  .progress > div { height:100%; background:var(--ok); width:0; transition:width .2s; }
+  .steps { margin:10px 0 0; padding:0; list-style:none; }
+  .steps li { padding:8px 0; border-top:1px solid var(--line); display:flex; gap:10px; align-items:flex-start; }
+  .steps input { margin-top:4px; transform:scale(1.2); }
+  .steps label { cursor:pointer; }
+  .steps label.done { color:var(--muted); text-decoration:line-through; }
+  .links { margin-top:10px; font-size:.92rem; }
+  .links a { color:var(--accent); }
+  .note { font-size:.85rem; color:var(--muted); margin-top:10px; }
+  footer { max-width:900px; margin:0 auto; padding:0 20px 40px; color:var(--muted); font-size:.85rem; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>AI Off</h1>
+  <p>Step-by-step guides to turn off AI features on the devices and services you use. Free, no account, and your progress stays on your device.</p>
+</header>
+
+<main>
+  <div class="toolbar">
+    <label>Show guides for:
+      <select id="platform">
+        <option value="all">All platforms</option>
+        <option value="web">Web browser</option>
+        <option value="windows">Windows</option>
+        <option value="mac">Mac</option>
+        <option value="android">Android</option>
+        <option value="ios">iPhone / iPad</option>
+      </select>
+    </label>
+    <button class="ghost" id="reset">Reset progress</button>
+    <span class="overall" id="overall"></span>
+  </div>
+  <div id="list"></div>
+</main>
+
+<footer>
+  <p><strong>Important:</strong> Menus change often. Each guide shows when it was last checked. If a step doesn't match what you see, look for the same feature by searching the settings for "AI", "Gemini", "Copilot", or "Smart features." Guides are for general information. AI BLOCK is not affiliated with any of the companies listed.</p>
+  <p>Found a step that's wrong? <a href="contact.html">Contact us</a> · <a href="privacy.html">Privacy policy</a></p>
+</footer>
+
+<script>
+// ---- Catalog: add or edit services here. Keep steps short and plain. ----
+const CATALOG = [
+  {
+    id: "gmail",
+    name: "Gmail",
+    platforms: ["web", "android", "ios"],
+    lastChecked: "Not yet verified",
+    link: "https://mail.google.com/mail/u/0/#settings/general",
+    steps: {
+      web: [
+        "Open Gmail, then click the gear icon and choose See all settings",
+        "Look for any Gemini, AI, or smart feature options and switch them off",
+        "Turn off smart compose and smart reply if you don't want suggested text"
+      ],
+      android: [
+        "Open the Gmail app and tap your profile picture",
+        "Tap Settings, then choose your account",
+        "Turn off smart features and any AI or Gemini options"
+      ],
+      ios: [
+        "Open the Gmail app and tap your profile picture",
+        "Tap Settings, then choose your account",
+        "Turn off smart features and any AI or Gemini options"
+      ]
+    }
+  },
+  {
+    id: "google-docs",
+    name: "Google Docs, Sheets & Slides",
+    platforms: ["web"],
+    lastChecked: "Not yet verified",
+    link: "https://docs.google.com",
+    steps: {
+      web: [
+        "Open a document and check the menu bar for Gemini or AI buttons",
+        "Use Tools or Help to find Gemini settings and switch off the features you don't want",
+        "Don't accept AI-suggested edits unless you choose to"
+      ]
+    }
+  },
+  {
+    id: "microsoft-365",
+    name: "Microsoft 365 (Word, Excel, Outlook)",
+    platforms: ["web", "windows", "mac"],
+    lastChecked: "Not yet verified",
+    link: "https://account.microsoft.com",
+    steps: {
+      web: [
+        "Open any Microsoft 365 app and check the top bar for Copilot",
+        "Open the app's Settings and look for Copilot or AI options",
+        "Turn off the AI features you don't want"
+      ],
+      windows: [
+        "Open the Office app, then go to File > Account or Options",
+        "Look for Copilot or AI settings and turn off the ones you don't want"
+      ],
+      mac: [
+        "Open the Office app, then go to Word or Excel > Settings or Preferences",
+        "Look for Copilot or AI settings and turn off the ones you don't want"
+      ]
+    }
+  },
+  {
+    id: "windows-copilot",
+    name: "Windows (Copilot)",
+    platforms: ["windows"],
+    lastChecked: "Not yet verified",
+    link: "ms-settings:",
+    steps: {
+      windows: [
+        "Right-click the taskbar and choose Taskbar settings",
+        "Turn off the Copilot button if it's shown",
+        "Open Settings, search for Copilot, and turn off the options you don't want",
+        "If you manage the computer for others or use a work device, ask whoever controls its policies to turn Copilot off"
+      ]
+    }
+  },
+  {
+    id: "edge",
+    name: "Microsoft Edge",
+    platforms: ["windows", "mac", "android", "ios"],
+    lastChecked: "Not yet verified",
+    link: "edge://settings/",
+    steps: {
+      windows: [
+        "Open Edge settings and search for Copilot",
+        "Turn off the Copilot or sidebar AI options you don't want",
+        "Check Privacy settings for AI features that send your page content"
+      ],
+      mac: [
+        "Open Edge settings and search for Copilot",
+        "Turn off the Copilot or sidebar AI options you don't want"
+      ],
+      android: [
+        "Tap the menu, open Settings, and look for Copilot or AI options",
+        "Turn off the options you don't want"
+      ],
+      ios: [
+        "Tap the menu, open Settings, and look for Copilot or AI options",
+        "Turn off the options you don't want"
+      ]
+    }
+  },
+  {
+    id: "chrome",
+    name: "Google Chrome",
+    platforms: ["windows", "mac", "android", "ios", "web"],
+    lastChecked: "Not yet verified",
+    link: "chrome://settings/",
+    steps: {
+      windows: [
+        "Open Chrome settings and search for AI or Gemini",
+        "Turn off the AI features you don't want"
+      ],
+      mac: [
+        "Open Chrome settings and search for AI or Gemini",
+        "Turn off the AI features you don't want"
+      ],
+      android: [
+        "Tap the three dots, open Settings, and look for AI or Gemini options",
+        "Turn off the options you don't want"
+      ],
+      ios: [
+        "Tap the three dots, open Settings, and look for AI or Gemini options",
+        "Turn off the options you don't want"
+      ],
+      web: [
+        "Open the Chrome settings page and search for AI or Gemini",
+        "Turn off the features you don't want"
+      ]
+    }
+  },
+  {
+    id: "meta",
+    name: "Facebook, Instagram & WhatsApp (Meta AI)",
+    platforms: ["web", "android", "ios"],
+    lastChecked: "Not yet verified",
+    link: "https://www.facebook.com/settings",
+    steps: {
+      web: [
+        "Open Settings and search for Meta AI",
+        "Turn off AI features you don't want, or stop using Meta AI chats",
+        "Check each app you use separately, since settings can differ"
+      ],
+      android: [
+        "Open the app and find Settings",
+        "Search for Meta AI and turn off the options you don't want"
+      ],
+      ios: [
+        "Open the app and find Settings",
+        "Search for Meta AI and turn off the options you don't want"
+      ]
+    }
+  },
+  {
+    id: "snapchat",
+    name: "Snapchat (My AI)",
+    platforms: ["android", "ios"],
+    lastChecked: "Not yet verified",
+    link: "",
+    steps: {
+      android: [
+        "Open Snapchat, tap your profile, then the settings gear",
+        "Look for My AI and remove it from your chats if you can",
+        "Check privacy settings for AI features"
+      ],
+      ios: [
+        "Open Snapchat, tap your profile, then the settings gear",
+        "Look for My AI and remove it from your chats if you can",
+        "Check privacy settings for AI features"
+      ]
+    }
+  },
+  {
+    id: "slack",
+    name: "Slack",
+    platforms: ["web", "windows", "mac", "android", "ios"],
+    lastChecked: "Not yet verified",
+    link: "https://slack.com",
+    steps: {
+      web: [
+        "Open Slack settings and look for AI or Slack AI options",
+        "Turn off AI summaries or suggestions you don't want"
+      ],
+      windows: [
+        "Open Slack preferences and look for AI options",
+        "Turn off AI summaries or suggestions you don't want"
+      ],
+      mac: [
+        "Open Slack preferences and look for AI options",
+        "Turn off AI summaries or suggestions you don't want"
+      ],
+      android: [
+        "Open Slack, go to your profile, then Preferences",
+        "Turn off AI options you don't want"
+      ],
+      ios: [
+        "Open Slack, go to your profile, then Preferences",
+        "Turn off AI options you don't want"
+      ]
+    }
+  },
+  {
+    id: "zoom",
+    name: "Zoom",
+    platforms: ["web", "windows", "mac"],
+    lastChecked: "Not yet verified",
+    link: "https://zoom.us/profile/setting",
+    steps: {
+      web: [
+        "Open your Zoom settings and look for AI Companion or AI features",
+        "Turn off meeting summaries and other AI options you don't want"
+      ],
+      windows: [
+        "Open Zoom settings and look for AI Companion",
+        "Turn off summaries and other AI options you don't want"
+      ],
+      mac: [
+        "Open Zoom settings and look for AI Companion",
+        "Turn off summaries and other AI options you don't want"
+      ]
+    }
+  }
+];
+
+// ---- App logic ----
+const STORAGE_KEY = "ai-off-progress-v1";
+const PLATFORM_LABELS = { web: "Web", windows: "Windows", mac: "Mac", android: "Android", ios: "iPhone/iPad" };
+
+const state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+const key = (svc, platform, i) => `${svc}|${platform}|${i}`;
+
+function render() {
+  const platform = document.getElementById("platform").value;
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+
+  const services = CATALOG.filter(s => platform === "all" || s.platforms.includes(platform));
+  const platformsToShow = platform === "all" ? null : [platform];
+  let totalSteps = 0, doneSteps = 0;
+
+  services.forEach(svc => {
+    const platforms = platformsToShow || svc.platforms;
+    const card = document.createElement("section");
+    card.className = "card";
+
+    const head = document.createElement("div");
+    head.className = "card-head";
+    head.innerHTML = `
+      <div>
+        <h2></h2>
+        <div class="tags">${svc.platforms.map(p => `<span class="tag">${PLATFORM_LABELS[p]}</span>`).join("")}
+          <span class="tag todo">${svc.lastChecked}</span></div>
+      </div>`;
+    head.querySelector("h2").textContent = svc.name;
+    card.appendChild(head);
+
+    platforms.forEach(p => {
+      const steps = svc.steps[p];
+      if (!steps) return;
+      if (platforms.length > 1) {
+        const h = document.createElement("div");
+        h.className = "note";
+        h.style.fontWeight = "600";
+        h.textContent = PLATFORM_LABELS[p];
+        card.appendChild(h);
+      }
+
+      const ul = document.createElement("ul");
+      ul.className = "steps";
+      let done = 0;
+      steps.forEach((text, i) => {
+        const k = key(svc.id, p, i);
+        const checked = !!state[k];
+        if (checked) done++;
+        const li = document.createElement("li");
+        const id = `cb-${k.replace(/[|]/g, "-")}`;
+        li.innerHTML = `<input type="checkbox" id="${id}" ${checked ? "checked" : ""}><label for="${id}"></label>`;
+        const label = li.querySelector("label");
+        label.textContent = text;
+        if (checked) label.classList.add("done");
+        li.querySelector("input").addEventListener("change", e => {
+          state[k] = e.target.checked;
+          save();
+          render();
+        });
+        ul.appendChild(li);
+      });
+      totalSteps += steps.length;
+      doneSteps += done;
+
+      const bar = document.createElement("div");
+      bar.className = "progress";
+      bar.innerHTML = `<div style="width:${steps.length ? (done / steps.length) * 100 : 0}%"></div>`;
+      card.appendChild(bar);
+      card.appendChild(ul);
+    });
+
+    if (svc.link) {
+      const links = document.createElement("div");
+      links.className = "links";
+      const a = document.createElement("a");
+      a.href = svc.link;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "Open this service";
+      links.appendChild(a);
+      card.appendChild(links);
+    }
+
+    list.appendChild(card);
+  });
+
+  if (!services.length) {
+    list.innerHTML = `<p class="note">No guides for this platform yet.</p>`;
+  }
+
+  const pct = totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0;
+  document.getElementById("overall").textContent = totalSteps ? `${doneSteps} of ${totalSteps} steps done (${pct}%)` : "";
+}
+
+document.getElementById("platform").addEventListener("change", render);
+document.getElementById("reset").addEventListener("click", () => {
+  if (confirm("Clear all checked steps?")) {
+    Object.keys(state).forEach(k => delete state[k]);
+    save();
+    render();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
