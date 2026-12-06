@@ -83,6 +83,21 @@
   .how-card b { display:block; margin-bottom:6px; }
   .how-card p { margin:0; color:var(--muted); font-size:.93rem; }
 
+  .demand { padding:40px 0; border-top:1px solid var(--line); }
+  .demand h2 { font-size:1.5rem; letter-spacing:-.02em; margin:0 0 6px; }
+  .demand > .wrap > p { color:var(--muted); margin:0 0 18px; }
+  .demand-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:14px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; }
+  .panel h3 { margin:0 0 6px; font-size:1.05rem; }
+  .panel p { margin:0 0 12px; color:var(--muted); font-size:.92rem; }
+  .vote { display:flex; justify-content:space-between; align-items:center; width:100%; font:inherit; text-align:left; padding:11px 14px; margin-bottom:8px; border-radius:10px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink); cursor:pointer; }
+  .vote:hover:not(:disabled) { border-color:var(--accent); }
+  .vote:disabled { cursor:default; opacity:.7; }
+  .panel form input[type="email"] { width:100%; font:inherit; padding:11px 14px; border-radius:10px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink); margin-bottom:10px; }
+  .panel form label.consent { display:flex; gap:8px; font-size:.82rem; color:var(--muted); margin-bottom:12px; align-items:flex-start; }
+  .panel button.submit { font:inherit; font-weight:700; padding:11px 16px; border-radius:10px; border:none; background:var(--accent); color:var(--accent-ink); cursor:pointer; }
+  .msg { font-size:.9rem; color:var(--ok); margin-top:10px; min-height:1.2em; }
+
   footer { border-top:1px solid var(--line); padding:28px 0 44px; color:var(--muted); font-size:.87rem; }
   footer .links a { margin-right:14px; }
 </style>
@@ -134,6 +149,31 @@
     <div class="how-card"><b>2. Follow the steps</b><p>Each guide lists the exact menus. Tick off each step as you finish it.</p></div>
     <div class="how-card"><b>3. Check the date</b><p>Every guide shows when it was last checked, because menus change.</p></div>
     <div class="how-card"><b>4. Stay private</b><p>Your progress is stored only in your browser. We never see your checklist.</p></div>
+  </div>
+</section>
+
+<section class="demand" id="next">
+  <div class="wrap">
+    <h2>What should we build next?</h2>
+    <p>Pick one, or join the waitlist. Your answers help decide what gets built.</p>
+    <div class="demand-grid">
+      <div class="panel">
+        <h3>Which would you use most?</h3>
+        <p>One vote per device.</p>
+        <div id="poll"></div>
+        <div class="msg" id="poll-msg"></div>
+      </div>
+      <div class="panel">
+        <h3>Join the waitlist</h3>
+        <p>Get one email when a new version launches. No spam, and you can unsubscribe at any time.</p>
+        <form id="waitlist" action="https://formspree.io/f/YOUR-FORM-ID" method="POST">
+          <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+          <label class="consent"><input type="checkbox" name="consent" required> <span>I agree that AI Off may email me about new versions. See the privacy policy.</span></label>
+          <button class="submit" type="submit">Join the waitlist</button>
+          <div class="msg" id="waitlist-msg"></div>
+        </form>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -452,9 +492,16 @@ function renderChips() {
   });
 }
 
+let searchTimer = null;
 document.getElementById("search").addEventListener("input", e => {
   query = e.target.value;
   render();
+  // After the user pauses, count a search that matched no guide. The search text itself is never sent.
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    const q = query.trim().toLowerCase();
+    if (q && !CATALOG.some(s => s.name.toLowerCase().includes(q))) track("search-no-match");
+  }, 1200);
 });
 
 document.getElementById("reset").addEventListener("click", () => {
@@ -465,8 +512,67 @@ document.getElementById("reset").addEventListener("click", () => {
   }
 });
 
+// ---- Demand signals: poll (fixed options, one vote per device) and waitlist ----
+const POLL_OPTIONS = [
+  { id: "browser-extension", label: "Browser extension that hides AI features on websites" },
+  { id: "desktop-app", label: "Desktop app that checks my computer's AI settings" },
+  { id: "mobile-app", label: "Phone app that blocks AI features" },
+  { id: "more-services", label: "More services added to the guides" },
+  { id: "done-for-me", label: "Someone sets it all up for me (paid)" }
+];
+const VOTED_KEY = "ai-off-voted-v1";
+
+function renderPoll() {
+  const box = document.getElementById("poll");
+  const msg = document.getElementById("poll-msg");
+  const voted = localStorage.getItem(VOTED_KEY);
+  box.innerHTML = "";
+  POLL_OPTIONS.forEach(opt => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "vote";
+    b.textContent = opt.label;
+    b.disabled = !!voted;
+    b.addEventListener("click", () => {
+      track(`poll/${opt.id}`);
+      try { localStorage.setItem(VOTED_KEY, opt.id); } catch (e) {}
+      msg.textContent = "Thanks! Your vote is counted.";
+      renderPoll();
+    });
+    box.appendChild(b);
+  });
+  if (voted) {
+    msg.textContent = "Thanks! You've already voted on this device.";
+  }
+}
+
+document.getElementById("waitlist").addEventListener("submit", async e => {
+  e.preventDefault();
+  const form = e.target;
+  const msg = document.getElementById("waitlist-msg");
+  const btn = form.querySelector("button[type=submit]");
+  btn.disabled = true;
+  msg.textContent = "Sending…";
+  try {
+    const res = await fetch(form.action, {
+      method: "POST",
+      headers: { "Accept": "application/json" },
+      body: new FormData(form)
+    });
+    if (!res.ok) throw new Error("bad response");
+    track("waitlist-signup");
+    form.reset();
+    msg.textContent = "You're on the list. Thank you!";
+  } catch (err) {
+    msg.textContent = "Something went wrong. Please try again or email us.";
+  } finally {
+    btn.disabled = false;
+  }
+});
+
 renderChips();
 render();
+renderPoll();
 </script>
 </body>
 </html>
