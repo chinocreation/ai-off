@@ -4,54 +4,69 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy Policy | AI Off</title>
+<meta name="description" content="How AI Off handles your data. Your checklist stays on your device, and usage counts are anonymous.">
 <style>
-  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:#f5f6f8; color:#1d2330; line-height:1.6; }
-  header { background:#1d2330; color:#fff; padding:20px; }
-  header a { color:#fff; text-decoration:none; font-weight:600; }
-  main { max-width:760px; margin:0 auto; padding:24px 20px 48px; }
-  .card { background:#fff; border:1px solid #e2e5ea; border-radius:12px; padding:24px; }
-  h1 { font-size:1.5rem; margin-top:0; }
-  h2 { font-size:1.1rem; margin-top:1.6em; }
-  a { color:#2f6fed; }
-  .meta { color:#5b6474; font-size:.9rem; }
+  :root { --bg:#0b0d12; --panel:#131720; --ink:#eef1f6; --muted:#9aa3b5; --line:#242b3a; --accent:#7c9cff; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#f6f7fb; --panel:#fff; --ink:#141a26; --muted:#5a6375; --line:#e3e7ef; --accent:#3556d6; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+  a { color:var(--accent); }
+  .topbar { border-bottom:1px solid var(--line); }
+  .topbar .wrap { max-width:760px; margin:0 auto; padding:18px 20px; }
+  .topbar a { color:var(--ink); text-decoration:none; font-weight:800; }
+  main { max-width:760px; margin:0 auto; padding:32px 20px 56px; }
+  h1 { font-size:2rem; letter-spacing:-.02em; margin:0 0 6px; }
+  h2 { font-size:1.1rem; margin:30px 0 6px; }
+  p { margin:8px 0; }
+  .meta { color:var(--muted); font-size:.92rem; }
+  .box { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 18px; margin:18px 0; }
 </style>
 </head>
 <body>
-<header><a href="index.html">AI Off</a></header>
+<header class="topbar"><div class="wrap"><a href="index.html">AI Off</a></div></header>
 <main>
-  <div class="card">
-    <h1>Privacy Policy</h1>
-    <p class="meta">Effective date: 2026-12-06</p>
+  <h1>Privacy Policy</h1>
+  <p class="meta">Effective date: 2026-12-06</p>
 
-    <p>AI Off is a free guide that helps you find and turn off AI features on your devices and services. This policy explains what information the site handles.</p>
+  <p>AI Off is a free guide that helps you find and turn off AI features on your devices and services. This policy explains what information the site handles.</p>
 
-    <h2>1. What we collect</h2>
-    <p>AI Off does not ask you to create an account, and it does not ask for your name, email address, or payment details.</p>
-    <p>Your checklist progress is stored only in your own browser, using local storage. We do not receive or store this data. Clearing your browser data or using "Reset progress" removes it.</p>
+  <div class="box"><strong>Short version:</strong> we don't ask you to sign up, we don't collect your name or email, and your checklist never leaves your browser. We do count anonymous page and guide visits so we can see what's useful.</div>
 
-    <h2>2. Analytics and tracking</h2>
-    <p>AI Off does not use analytics, advertising, or tracking cookies. It does not sell or share personal information.</p>
+  <h2>1. Your checklist</h2>
+  <p>Checked steps are stored only in your own browser, using local storage. We do not receive or store this data. Clearing your browser data or using "Reset my progress" removes it.</p>
 
-    <h2>3. Hosting</h2>
-    <p>The site is hosted by a third-party web host. Like most web hosts, it may keep standard server logs, which can include your IP address, the page requested, and the time of the request. We do not use these logs to identify you, and we do not control the host's retention policies beyond what the host provides.</p>
+  <h2>2. Anonymous usage counts</h2>
+  <p>We use GoatCounter, a privacy-focused analytics service, to count anonymous events such as page views, filters you choose, guides opened, and steps ticked. These counts show which guides are useful so we can improve them.</p>
+  <ul>
+    <li>GoatCounter does not set cookies and does not store your IP address or other personal identifiers.</li>
+    <li>Counts are aggregated. We cannot see what any one visitor did.</li>
+    <li>We do not link usage counts to your checklist, which stays on your device.</li>
+  </ul>
 
-    <h2>4. Links to other sites</h2>
-    <p>Guides link to the websites of other companies. Those sites have their own privacy policies, and we are not responsible for how they handle your information.</p>
+  <h2>3. Advertising and sale of data</h2>
+  <p>AI Off does not show ads, use advertising trackers, or sell or share personal information.</p>
 
-    <h2>5. Contact messages</h2>
-    <p>If you contact us by email or through our issue page, we will use your message only to respond to you and to improve the guides. We will not add you to a mailing list without your permission.</p>
+  <h2>4. Hosting</h2>
+  <p>The site is hosted by GitHub Pages. Like most web hosts, GitHub may keep standard server logs, which can include your IP address, the page requested, and the time of the request. We do not use these logs to identify you, and GitHub's own privacy policy governs how it handles them.</p>
 
-    <h2>6. Children</h2>
-    <p>AI Off is a general audience site and is not directed at children under 13.</p>
+  <h2>5. Links to other sites</h2>
+  <p>Guides link to other companies' websites. Those sites have their own privacy policies, and we are not responsible for how they handle your information.</p>
 
-    <h2>7. Changes to this policy</h2>
-    <p>If this policy changes, we will update the effective date at the top of this page.</p>
+  <h2>6. Contact messages</h2>
+  <p>If you contact us by email or through our GitHub issue page, we use your message only to respond and to improve the guides. We will not add you to a mailing list without your permission.</p>
 
-    <h2>8. Contact</h2>
-    <p>Questions about this policy? Email <a href="mailto:thrasherlight@lifekeysliving.com">thrasherlight@lifekeysliving.com</a> or visit the <a href="contact.html">contact page</a>.</p>
+  <h2>7. Children</h2>
+  <p>AI Off is a general audience site and is not directed at children under 13.</p>
 
-    <p class="meta">AI Off is not affiliated with, endorsed by, or sponsored by any company whose products are listed in the guides. All product names are trademarks of their respective owners.</p>
-  </div>
+  <h2>8. Changes to this policy</h2>
+  <p>If this policy changes, we will update the effective date at the top of this page.</p>
+
+  <h2>9. Contact</h2>
+  <p>Questions about this policy? Email <a href="mailto:thrasherlight@lifekeysliving.com">thrasherlight@lifekeysliving.com</a> or visit the <a href="contact.html">contact page</a>.</p>
+
+  <p class="meta" style="margin-top:32px">AI Off is an independent guide and is not affiliated with, endorsed by, or sponsored by any company whose products are listed. All product names are trademarks of their respective owners.</p>
 </main>
 </body>
 </html>

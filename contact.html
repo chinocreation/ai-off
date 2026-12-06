@@ -4,44 +4,51 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact | AI Off</title>
+<meta name="description" content="Report a wrong step, request a service, or ask a question about AI Off.">
 <style>
-  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:#f5f6f8; color:#1d2330; line-height:1.6; }
-  header { background:#1d2330; color:#fff; padding:20px; }
-  header a { color:#fff; text-decoration:none; font-weight:600; }
-  main { max-width:760px; margin:0 auto; padding:24px 20px 48px; }
-  .card { background:#fff; border:1px solid #e2e5ea; border-radius:12px; padding:24px; margin-bottom:14px; }
-  h1 { font-size:1.5rem; margin-top:0; }
-  h2 { font-size:1.1rem; margin-top:0; }
-  a { color:#2f6fed; }
-  .btn { display:inline-block; padding:10px 16px; border-radius:8px; background:#2f6fed; color:#fff !important; text-decoration:none; font-weight:600; margin:4px 6px 4px 0; }
-  .btn.alt { background:#fff; color:#2f6fed !important; border:1px solid #2f6fed; }
-  .meta { color:#5b6474; font-size:.9rem; }
+  :root { --bg:#0b0d12; --panel:#131720; --ink:#eef1f6; --muted:#9aa3b5; --line:#242b3a; --accent:#7c9cff; --accent-ink:#0b0d12; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#f6f7fb; --panel:#fff; --ink:#141a26; --muted:#5a6375; --line:#e3e7ef; --accent:#3556d6; --accent-ink:#fff; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+  a { color:var(--accent); }
+  .topbar { border-bottom:1px solid var(--line); }
+  .topbar .wrap { max-width:760px; margin:0 auto; padding:18px 20px; }
+  .topbar a { color:var(--ink); text-decoration:none; font-weight:800; }
+  main { max-width:760px; margin:0 auto; padding:32px 20px 56px; }
+  h1 { font-size:2rem; letter-spacing:-.02em; margin:0 0 8px; }
+  .lede { color:var(--muted); margin:0 0 24px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:22px; margin-bottom:14px; }
+  .card h2 { font-size:1.1rem; margin:0 0 6px; }
+  .card p { margin:6px 0; }
+  .meta { color:var(--muted); font-size:.9rem; }
+  .btn { display:inline-block; padding:11px 18px; border-radius:10px; background:var(--accent); color:var(--accent-ink) !important; text-decoration:none; font-weight:700; margin:8px 8px 0 0; }
+  .btn.alt { background:transparent; color:var(--accent) !important; border:1px solid var(--accent); }
 </style>
 </head>
 <body>
-<header><a href="index.html">AI Off</a></header>
+<header class="topbar"><div class="wrap"><a href="index.html">AI Off</a></div></header>
 <main>
-  <div class="card">
-    <h1>Contact AI Off</h1>
-    <p>Found a step that's wrong, a service you'd like added, or a question about the guides? We'd like to hear from you.</p>
-  </div>
+  <h1>Contact</h1>
+  <p class="lede">Found a wrong step, want a service added, or have a question? Send it our way.</p>
 
   <div class="card">
-    <h2>Send us a message</h2>
-    <p>Email us at <a href="mailto:thrasherlight@lifekeysliving.com?subject=AI%20Off%20feedback">thrasherlight@lifekeysliving.com</a>.</p>
-    <p class="meta">Please include the service name and device or platform. Screenshots help, but please don't send personal information.</p>
+    <h2>Send a message</h2>
+    <p>Email <a href="mailto:thrasherlight@lifekeysliving.com?subject=AI%20Off%20feedback">thrasherlight@lifekeysliving.com</a>.</p>
+    <p class="meta">Include the service name and device or platform. Screenshots help, but please don't send personal information.</p>
     <a class="btn" href="mailto:thrasherlight@lifekeysliving.com?subject=AI%20Off%20feedback">Email us</a>
   </div>
 
   <div class="card">
     <h2>Report a wrong step</h2>
     <p>If a guide no longer matches what you see, tell us the service, the device, and the step that's wrong. We'll update the guide.</p>
-    <a class="btn alt" href="https://github.com/chinocreation/ai-off/issues/new">Open an issue on GitHub</a>
+    <a class="btn alt" href="https://github.com/chinocreation/ai-off/issues/new">Open a GitHub issue</a>
   </div>
 
   <div class="card">
     <h2>Response time and privacy</h2>
-    <p>We aim to reply within a few business days. Messages are used only to answer you and improve the guides. See our <a href="privacy.html">privacy policy</a> for details.</p>
+    <p>We aim to reply within a few business days. Messages are used only to answer you and improve the guides. See the <a href="privacy.html">privacy policy</a>.</p>
   </div>
 </main>
 </body>
